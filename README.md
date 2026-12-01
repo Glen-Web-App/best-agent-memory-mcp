@@ -6,7 +6,7 @@
 
 [![List](https://img.shields.io/badge/list-curated-fc60a8?style=flat-square&logo=awesomelists&logoColor=white)](#the-ranked-list)
 [![Last updated](https://img.shields.io/badge/updated-November%202026-blue?style=flat-square)](#how-we-ranked)
-[![Entries](https://img.shields.io/badge/entries-25-informational?style=flat-square)](#at-a-glance)
+[![Entries](https://img.shields.io/badge/entries-26-informational?style=flat-square)](#at-a-glance)
 [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey?style=flat-square)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
@@ -60,6 +60,7 @@ Star badges are live. Several projects keep their MCP server inside a larger mon
 | 23 | [mcp-knowledge-graph](https://github.com/shaneholloman/mcp-knowledge-graph) | Local | Project-local JSONL graph | Agent calls a tool | None described | MIT | ![](https://img.shields.io/github/stars/shaneholloman/mcp-knowledge-graph?style=flat-square&label=) |
 | 24 | [MemoryMesh](https://github.com/CheMiguel23/MemoryMesh) | Local | JSON knowledge graph with your schemas | Prompt instructions you write | None described | MIT | ![](https://img.shields.io/github/stars/CheMiguel23/MemoryMesh?style=flat-square&label=) |
 | 25 | [Stash](https://github.com/alash3al/stash) | Self-hosted | Postgres | MCP tools | Not documented | Apache-2.0 | ![](https://img.shields.io/github/stars/alash3al/stash?style=flat-square&label=) |
+| 26 | [ValorBrain](https://valorbrain.com.br/?utm_source=best-agent-memory-mcp&utm_medium=diretorio&utm_campaign=autoridade) | Hosted; on-prem on Enterprise | Dated keyed facts, decisions and documents | Agent calls a tool; hooks cue prepare and checkpoint | Shared workspace for people and agents, per-source permissions | CLI MIT; hosted service | ![](https://img.shields.io/github/stars/ValorBrain/valorbrain-cli?style=flat-square&label=) |
 
 ## How we ranked
 
@@ -717,6 +718,35 @@ Episodes, facts and working context stored in Postgres, from a self-hosted singl
 - Supported clients and capture model: not published in the project summary.
 
 **Best for:** self-hosters who want memory in their own Postgres.
+
+### 26. ValorBrain
+
+[![Stars](https://img.shields.io/github/stars/ValorBrain/valorbrain-cli?style=flat-square&label=stars)](https://github.com/ValorBrain/valorbrain-cli)
+![License](https://img.shields.io/badge/CLI%20license-MIT-blue?style=flat-square)
+![Last commit](https://img.shields.io/github/last-commit/ValorBrain/valorbrain-cli?style=flat-square)
+
+Decisions are stored as keyed facts with an `as_of` date and an owner, so a newer value replaces the old one and an agent in another session reads the current decision instead of two contradictory notes ([guide](https://docs.valorbrain.com.br/en/docs/guides/shared-memory-for-multi-agent-mcp-teams)).
+
+**Key facts:** hosted · listed in the official MCP Registry as `io.github.ValorBrain/valorbrain` (v0.2.2) with a remote Streamable HTTP endpoint ([registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.ValorBrain%2Fvalorbrain/versions/latest)) · bearer `vbm_` token or OAuth · the same memory over MCP, REST and an MIT-licensed CLI ([CLI repo](https://github.com/ValorBrain/valorbrain-cli)) · priced per person and agents take no seat: Free US$0 for 1 person and 1 project, Core US$99/mo for 5 people ([pricing](https://valorbrain.com.br/en/pricing)) · LoCoMo session recall@10 96.58% against a 42.25% random baseline, retrieval only, and BEAM-100K 75.5% judge mean with a benchmark-only reader setting (self-reported, [method](https://valorbrain.com.br/en/benchmarks/)).
+
+```text
+https://mcpbrain.valor.digital/mcp
+```
+
+**Strengths**
+- Dated keyed facts, decision records and handoffs between agents, so a new session can tell which decision is current and who owns it ([guide](https://docs.valorbrain.com.br/en/docs/guides/shared-memory-for-multi-agent-mcp-teams)).
+- Per-source permissions for people and agents, with validity and reason, and an audit trail on every plan, Free included ([pricing](https://valorbrain.com.br/en/pricing)).
+- One workspace reached over MCP, REST and CLI, so switching agents keeps the same memory.
+- Agents do not count as seats and nothing is billed per response.
+
+**Weaknesses**
+- Hosted by default and the server engine is not open source; only the CLI is MIT. On-prem or a dedicated instance is Enterprise, from US$999/mo ([pricing](https://valorbrain.com.br/en/pricing)).
+- MCP alone does not capture memory automatically: hooks cue prepare and checkpoint events, but the model still decides what to store, and transcript upload is opt-in ([docs](https://docs.valorbrain.com.br/en/docs/concepts/what-leaves-your-machine)).
+- Benchmarks are internal single runs, not peer reviewed, and the LoCoMo figure measures retrieval, not answer accuracy ([method](https://valorbrain.com.br/en/benchmarks/)).
+- Small public footprint: the CLI repository had 0 stars on 2026-12-01.
+- Documents and vectors are stored in Brazil, and answer generation uses a model provider outside the country ([pricing FAQ](https://valorbrain.com.br/en/pricing)).
+
+**Best for:** teams where several people and coding agents work on the same projects and need one hosted memory with dated decisions, corrections, permissions and an audit trail.
 
 ## Deprecated or not recommended
 
