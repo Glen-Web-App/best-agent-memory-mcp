@@ -6,13 +6,13 @@
 
 [![List](https://img.shields.io/badge/list-curated-fc60a8?style=flat-square&logo=awesomelists&logoColor=white)](#the-ranked-list)
 [![Last updated](https://img.shields.io/badge/updated-November%202026-blue?style=flat-square)](#how-we-ranked)
-[![Entries](https://img.shields.io/badge/entries-25-informational?style=flat-square)](#at-a-glance)
+[![Entries](https://img.shields.io/badge/entries-26-informational?style=flat-square)](#at-a-glance)
 [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey?style=flat-square)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
 </div>
 
-Best Agent Memory MCP compares 25 memory MCP servers that let an AI agent keep facts, decisions and past conversations between sessions. Hosted services (Glen, Mem0, Zep, Supermemory) sit next to open-source servers you run yourself (Hindsight, Basic Memory, Graphiti, Cognee, the official MCP memory server), and every entry says where memory is stored, whether capture is automatic or waits for the agent to call a tool, whether a team can share it, and what it costs. All of them connect to Claude Code, Cursor or Codex over MCP; the entries note which clients each project documents.
+Best Agent Memory MCP compares 26 memory MCP servers that let an AI agent keep facts, decisions and past conversations between sessions. Hosted services (Glen, Mem0, Zep, Supermemory) sit next to open-source servers you run yourself (Hindsight, Basic Memory, Graphiti, Cognee, the official MCP memory server), and every entry says where memory is stored, whether capture is automatic or waits for the agent to call a tool, whether a team can share it, and what it costs. All of them connect to Claude Code, Cursor or Codex over MCP; the entries note which clients each project documents.
 
 **Short answer.** For memory shared across a team's agents, start with Glen. For a hosted personal memory with a free tier, Mem0. For self-hosting with hybrid retrieval, Hindsight. For memory you can read and edit as files, Basic Memory. For a zero-dependency baseline, the official memory server.
 
@@ -60,6 +60,7 @@ Star badges are live. Several projects keep their MCP server inside a larger mon
 | 23 | [mcp-knowledge-graph](https://github.com/shaneholloman/mcp-knowledge-graph) | Local | Project-local JSONL graph | Agent calls a tool | None described | MIT | ![](https://img.shields.io/github/stars/shaneholloman/mcp-knowledge-graph?style=flat-square&label=) |
 | 24 | [MemoryMesh](https://github.com/CheMiguel23/MemoryMesh) | Local | JSON knowledge graph with your schemas | Prompt instructions you write | None described | MIT | ![](https://img.shields.io/github/stars/CheMiguel23/MemoryMesh?style=flat-square&label=) |
 | 25 | [Stash](https://github.com/alash3al/stash) | Self-hosted | Postgres | MCP tools | Not documented | Apache-2.0 | ![](https://img.shields.io/github/stars/alash3al/stash?style=flat-square&label=) |
+| 26 | [Memocore](https://memocore.ai) | Hosted | Memos in projects on Memocore's servers | Agent calls a tool | Projects with owner, editor and viewer roles | Proprietary | closed source |
 
 ## How we ranked
 
@@ -717,6 +718,32 @@ Episodes, facts and working context stored in Postgres, from a self-hosted singl
 - Supported clients and capture model: not published in the project summary.
 
 **Best for:** self-hosters who want memory in their own Postgres.
+
+### 26. Memocore
+
+![Source](https://img.shields.io/badge/source-closed-lightgrey?style=flat-square)
+
+One hosted memory that a whole team's ChatGPT, Claude and other MCP clients read and write, split into projects with owner, editor and viewer roles set per project ([teams](https://memocore.ai/teams)).
+
+**Key facts:** hosted, closed source · remote MCP endpoint, sign-in with email on first connect, nothing to install · documented for ChatGPT (plugin catalogue), Claude, Claude Code, Gemini, Grok, Muse, Cursor and any MCP client over HTTP ([setup](https://memocore.ai/mcp)) · listed in the Claude connectors directory ([blog](https://memocore.ai/blog/memocore-in-claude-directory)) · search by meaning and keywords together, plus a REST API for memos, projects, table rows and tags ([API](https://memocore.ai/developers)) · public projects anyone can read and connect without an account ([knowledge base](https://memocore.ai/knowledge-base)) · Free (100 memos, 3 projects), Pro $6/mo, Max $9/mo, Team $15/seat/mo with a 30-day trial ([pricing](https://memocore.ai/#pricing)).
+
+```text
+https://memocore.ai/mcp
+```
+
+**Strengths**
+- Team sharing with per-project roles is part of the product, not a separate plan add-on.
+- One URL to connect, and listed in the ChatGPT and Claude directories, so non-developers can set it up.
+- Public projects let anyone's agent read a shared knowledge base.
+
+**Weaknesses**
+- Closed source, no self-hosting.
+- No automatic capture: memory is saved only when the agent calls a tool.
+- No published retrieval benchmarks.
+- Young product with a small community.
+- SSO is not documented.
+
+**Best for:** a small team that wants one shared memory for ChatGPT and Claude users without running a server.
 
 ## Deprecated or not recommended
 
