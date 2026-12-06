@@ -60,6 +60,7 @@ Star badges are live. Several projects keep their MCP server inside a larger mon
 | 23 | [mcp-knowledge-graph](https://github.com/shaneholloman/mcp-knowledge-graph) | Local | Project-local JSONL graph | Agent calls a tool | None described | MIT | ![](https://img.shields.io/github/stars/shaneholloman/mcp-knowledge-graph?style=flat-square&label=) |
 | 24 | [MemoryMesh](https://github.com/CheMiguel23/MemoryMesh) | Local | JSON knowledge graph with your schemas | Prompt instructions you write | None described | MIT | ![](https://img.shields.io/github/stars/CheMiguel23/MemoryMesh?style=flat-square&label=) |
 | 25 | [Stash](https://github.com/alash3al/stash) | Self-hosted | Postgres | MCP tools | Not documented | Apache-2.0 | ![](https://img.shields.io/github/stars/alash3al/stash?style=flat-square&label=) |
+| 26 | [ClickHouse Loom](https://github.com/ClickHouse/loom) | Self-hosted | ClickHouse | LLM extraction; needs an LLM and embedding API key | Shared MCP server across Claude Code, Codex and Cursor | Apache-2.0 | ![](https://img.shields.io/github/stars/ClickHouse/loom?style=flat-square&label=) |
 
 ## How we ranked
 
@@ -717,6 +718,26 @@ Episodes, facts and working context stored in Postgres, from a self-hosted singl
 - Supported clients and capture model: not published in the project summary.
 
 **Best for:** self-hosters who want memory in their own Postgres.
+
+### 26. ClickHouse Loom
+
+[![Stars](https://img.shields.io/github/stars/ClickHouse/loom?style=flat-square&label=stars)](https://github.com/ClickHouse/loom)
+![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)
+![Last commit](https://img.shields.io/github/last-commit/ClickHouse/loom?style=flat-square)
+
+Memories are linked to the code they are about: they follow refactors, get flagged when that code changes and surface when an agent reads or edits it ([docs](https://loom.clickhouse.com/docs/use-cases/memory-linked-to-code)).
+
+**Key facts:** self-hosted MCP server · data in ClickHouse · shared long-term memory across Claude Code, Codex and Cursor over MCP, HTTP and the Python and TypeScript SDKs ([README](https://github.com/ClickHouse/loom)) · also a code index for definitions, callers and change impact, plus document search with citations ([docs](https://loom.clickhouse.com/docs)) · on the official MCP Registry ([repo](https://github.com/ClickHouse/loom)) · Apache-2.0.
+
+**Strengths**
+- Memories stay attached to code through refactors and are flagged when that code changes.
+
+**Weaknesses**
+- Heavier to run than local-file tools: Docker plus ClickHouse.
+- Small community so far.
+- Needs an LLM and an embedding API key for real extraction and answers.
+
+**Best for:** teams that want agent memory tied to their code and can run ClickHouse.
 
 ## Deprecated or not recommended
 
