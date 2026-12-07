@@ -60,6 +60,7 @@ Star badges are live. Several projects keep their MCP server inside a larger mon
 | 23 | [mcp-knowledge-graph](https://github.com/shaneholloman/mcp-knowledge-graph) | Local | Project-local JSONL graph | Agent calls a tool | None described | MIT | ![](https://img.shields.io/github/stars/shaneholloman/mcp-knowledge-graph?style=flat-square&label=) |
 | 24 | [MemoryMesh](https://github.com/CheMiguel23/MemoryMesh) | Local | JSON knowledge graph with your schemas | Prompt instructions you write | None described | MIT | ![](https://img.shields.io/github/stars/CheMiguel23/MemoryMesh?style=flat-square&label=) |
 | 25 | [Stash](https://github.com/alash3al/stash) | Self-hosted | Postgres | MCP tools | Not documented | Apache-2.0 | ![](https://img.shields.io/github/stars/alash3al/stash?style=flat-square&label=) |
+| 26 | [AtMem](https://atmem.ai) | Local; optional hosted sync | SQLite on your machine | Agent calls a tool | Hosted workspaces sync fingerprints, not text | Apache-2.0 | ![](https://img.shields.io/github/stars/aetna000/atmem?style=flat-square&label=) |
 
 ## How we ranked
 
@@ -717,6 +718,29 @@ Episodes, facts and working context stored in Postgres, from a self-hosted singl
 - Supported clients and capture model: not published in the project summary.
 
 **Best for:** self-hosters who want memory in their own Postgres.
+
+### 26. AtMem
+
+[![Stars](https://img.shields.io/github/stars/aetna000/atmem?style=flat-square&label=stars)](https://github.com/aetna000/atmem)
+![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)
+![Last commit](https://img.shields.io/github/last-commit/aetna000/atmem?style=flat-square)
+
+Signs a receipt for every memory read and write, so you can trace a wrong memory to every agent that was shown it and the notes they wrote afterwards ([Context Receipts](https://atmem.ai/receipts), [repo](https://github.com/aetna000/atmem)).
+
+**Key facts:** local SQLite · stdio MCP server (`uvx --from atmem atmem mcp`) · Claude Code plugin · Apache-2.0 ([license](https://github.com/aetna000/atmem/blob/main/LICENSE)) · hosted plans from $0 ([pricing](https://atmem.ai/pricing)) · last push 2026-12-07.
+
+**Strengths**
+- `atmem trace` lists which agents and sessions were shown a memory and which notes they wrote afterwards. `--quarantine` holds those notes out of recall and can be undone ([guide](https://atmem.ai/receipts)).
+- Runs offline with no external API. Receipts store salted fingerprints, not memory text.
+- One command to run, no database server.
+
+**Weaknesses**
+- No published LongMemEval or LoCoMo score. The tracing results come from the maintainers' synthetic benchmark (**self-reported**, [paper](https://atmem.ai/research/proof-of-context)).
+- A receipt proves what an agent was shown, not what it used.
+- Capture happens only when the agent calls a write tool. There are no capture hooks for Claude Code.
+- Young project with a small user base and a large feature surface.
+
+**Best for:** teams running several agents on shared memory who need to find what a bad memory touched.
 
 ## Deprecated or not recommended
 
