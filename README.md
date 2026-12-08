@@ -6,7 +6,7 @@
 
 [![List](https://img.shields.io/badge/list-curated-fc60a8?style=flat-square&logo=awesomelists&logoColor=white)](#the-ranked-list)
 [![Last updated](https://img.shields.io/badge/updated-November%202026-blue?style=flat-square)](#how-we-ranked)
-[![Entries](https://img.shields.io/badge/entries-25-informational?style=flat-square)](#at-a-glance)
+[![Entries](https://img.shields.io/badge/entries-26-informational?style=flat-square)](#at-a-glance)
 [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey?style=flat-square)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
@@ -60,6 +60,7 @@ Star badges are live. Several projects keep their MCP server inside a larger mon
 | 23 | [mcp-knowledge-graph](https://github.com/shaneholloman/mcp-knowledge-graph) | Local | Project-local JSONL graph | Agent calls a tool | None described | MIT | ![](https://img.shields.io/github/stars/shaneholloman/mcp-knowledge-graph?style=flat-square&label=) |
 | 24 | [MemoryMesh](https://github.com/CheMiguel23/MemoryMesh) | Local | JSON knowledge graph with your schemas | Prompt instructions you write | None described | MIT | ![](https://img.shields.io/github/stars/CheMiguel23/MemoryMesh?style=flat-square&label=) |
 | 25 | [Stash](https://github.com/alash3al/stash) | Self-hosted | Postgres | MCP tools | Not documented | Apache-2.0 | ![](https://img.shields.io/github/stars/alash3al/stash?style=flat-square&label=) |
+| 26 | [MemoryCore](https://github.com/Hatsuki009/memory-core) | Local | Append-only JSONL + Markdown with 1-based raw transcript line anchors | MCP tools + transparent OpenAI proxy (opt-in auto-sync) | Per-machine files (Git-friendly) | MIT | ![](https://img.shields.io/github/stars/Hatsuki009/memory-core?style=flat-square&label=) |
 
 ## How we ranked
 
@@ -717,6 +718,28 @@ Episodes, facts and working context stored in Postgres, from a self-hosted singl
 - Supported clients and capture model: not published in the project summary.
 
 **Best for:** self-hosters who want memory in their own Postgres.
+
+### 26. MemoryCore
+
+[![Stars](https://img.shields.io/github/stars/Hatsuki009/memory-core?style=flat-square&label=stars)](https://github.com/Hatsuki009/memory-core)
+![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
+![Last commit](https://img.shields.io/github/last-commit/Hatsuki009/memory-core?style=flat-square)
+
+Every distilled memory node carries 1-based line anchors (`evidenceRefs`) back to archived raw transcripts, so you can verify claims against exact original lines or detect ungrounded entries ([English README](https://github.com/Hatsuki009/memory-core/blob/main/README.en.md), [Organ Protocol v1.0](https://github.com/Hatsuki009/memory-core/blob/main/docs/ORGAN-PROTOCOL-v1.en.md)).
+
+**Key facts:** local, Node.js 18+, stdio MCP (`mem-mcp`, 10 tools) + transparent loopback OpenAI proxy (`127.0.0.1:3739/v1`) + frozen `memory-core/organ` v1.0 ESM SDK and `/api/v1/organ/*` loopback HTTP API · append-only `.jsonl` + `.md` files (no vector DB required; optional local `bge-m3` RRF hybrid) · `npx memory-core` and 3-second `npx memory-core demo --en` ([npm](https://www.npmjs.com/package/memory-core)) · documents Claude Code, Cursor, Windsurf, Cline, Cherry Studio and SillyTavern · MIT ([LICENSE](https://github.com/Hatsuki009/memory-core/blob/main/LICENSE)) · LoCoMo 1,536-question Recall@5: 78.91% with local `bge-m3` RRF and 67.90% pure lexical, 25-question E2E QA: 64.0% vs 52.0% full-context **(self-reported)**, with offline `npm run repro` ([benchmarks](https://github.com/Hatsuki009/memory-core/blob/main/eval/BENCHMARKS.md)).
+
+**Strengths**
+- Append-only plain files with tombstones, write-side decision logs, structured runtime trace replay (`mem explain --trace`) and exact raw-line drill-down.
+- Zero cloud tokens required for default lexical retrieval; 4-way CI (Ubuntu/Windows, Node 22/24) and npm OIDC Sigstore provenance.
+- Single local `memoryRoot` shared across MCP, OpenAI proxy, CLI, local Studio UI and cross-language HTTP API.
+
+**Weaknesses**
+- On a paired freeze against Mem0 OSS, E2E QA trails by 3.7 percentage points (67.5% vs 71.1%, self-reported); dense narrative detail recall is a known gap ([benchmarks](https://github.com/Hatsuki009/memory-core/blob/main/eval/BENCHMARKS.md)).
+- No built-in multi-user team server or access control; files are per-machine (Git sync is manual).
+- Single maintainer and mostly AI-assisted implementation (disclosed at the top of the README), with early community adoption and no external PRs merged yet.
+
+**Best for:** developers and local-first users who prioritize auditable, git-friendly plain-file memory with verifiable raw-transcript citations over maximum benchmark score or hosted team sync.
 
 ## Deprecated or not recommended
 
