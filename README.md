@@ -39,7 +39,7 @@ Star badges are live. Several projects keep their MCP server inside a larger mon
 | 2 | [Mem0](https://mem0.ai) | Hosted | Mem0 Platform memories (graph on Custom plan) | Agent calls a tool | Not documented for MCP | Apache-2.0 (core repo) | ![](https://img.shields.io/github/stars/mem0ai/mem0?style=flat-square&label=) |
 | 3 | [Supermemory](https://supermemory.ai) | Hosted; self-host option | Supermemory cloud, organized in spaces | Agent calls a tool; hooks via separate plugins | Team spaces | MIT | ![](https://img.shields.io/github/stars/supermemoryai/supermemory?style=flat-square&label=) |
 | 4 | [Zep Context MCP](https://www.getzep.com) | Hosted; BYOC option | Temporal knowledge graph | Agent calls a tool | Shared Context Graphs with ABAC | Proprietary | closed source |
-| 5 | [Hindsight](https://github.com/vectorize-io/hindsight) | Self-hosted or Hindsight Cloud | Postgres + pgvector | Agent calls a tool; auto-ingest via coding-agents package | Shared server or Cloud | MIT | ![](https://img.shields.io/github/stars/vectorize-io/hindsight?style=flat-square&label=) |
+| 5 | [Hindsight](https://github.com/hindsightai/hindsight) | Self-hosted or Hindsight Cloud | Postgres + pgvector | Agent calls a tool; auto-ingest via coding-agents package | Shared server or Cloud | MIT | ![](https://img.shields.io/github/stars/hindsightai/hindsight?style=flat-square&label=) |
 | 6 | [mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) | Local or self-hosted | SQLite with local ONNX embeddings | Hooks (Claude Code, Codex) or tool calls | Self-hosted HTTP sync | Apache-2.0 | ![](https://img.shields.io/github/stars/doobidoo/mcp-memory-service?style=flat-square&label=) |
 | 7 | [Basic Memory](https://github.com/basicmachines-co/basic-memory) | Local; paid cloud | Markdown files + SQLite index | Agent writes notes; plugin hooks in Claude Code | Basic Memory Teams (paid) | AGPL-3.0 | ![](https://img.shields.io/github/stars/basicmachines-co/basic-memory?style=flat-square&label=) |
 | 8 | [claude-mem](https://github.com/thedotmack/claude-mem) | Local; hosted observer by default | SQLite FTS5 + Chroma | Six lifecycle hooks | Opt-in TeamBrain | Apache-2.0 | ![](https://img.shields.io/github/stars/thedotmack/claude-mem?style=flat-square&label=) |
@@ -55,7 +55,7 @@ Star badges are live. Several projects keep their MCP server inside a larger mon
 | 18 | [deja-vu](https://github.com/vshulcz/deja-vu) | Local | Index of transcripts already on disk | Automatic, through hooks | None described | MIT | ![](https://img.shields.io/github/stars/vshulcz/deja-vu?style=flat-square&label=) |
 | 19 | [MemOS](https://github.com/MemTensor/MemOS) | Hosted API; self-host server | MemOS cloud; Neo4j + Qdrant self-hosted | Agent calls a tool | Not documented | Apache-2.0 | ![](https://img.shields.io/github/stars/MemTensor/MemOS?style=flat-square&label=) |
 | 20 | [Memori](https://github.com/MemoriLabs/memori-mcp) | Hosted; VPC and on-prem options | SQL-native store | Agent calls a tool | Not documented | Apache-2.0 | ![](https://img.shields.io/github/stars/MemoriLabs/Memori?style=flat-square&label=) |
-| 21 | [Membase](https://github.com/unibaseio/membase) | Hosted or local | Not documented | Tool calls plus imported sources | Not documented | MIT | ![](https://img.shields.io/github/stars/unibaseio/membase?style=flat-square&label=) |
+| 21 | [Membase](https://github.com/membaseai/membase) | Hosted or local | Not documented | Tool calls plus imported sources | Not documented | MIT | ![](https://img.shields.io/github/stars/membaseai/membase?style=flat-square&label=) |
 | 22 | [mcp-memory-keeper](https://github.com/mkreyman/mcp-memory-keeper) | Local | Files in `~/mcp-data/memory-keeper/` | MCP tools | Parallel sessions on one machine | MIT | ![](https://img.shields.io/github/stars/mkreyman/mcp-memory-keeper?style=flat-square&label=) |
 | 23 | [mcp-knowledge-graph](https://github.com/shaneholloman/mcp-knowledge-graph) | Local | Project-local JSONL graph | Agent calls a tool | None described | MIT | ![](https://img.shields.io/github/stars/shaneholloman/mcp-knowledge-graph?style=flat-square&label=) |
 | 24 | [MemoryMesh](https://github.com/CheMiguel23/MemoryMesh) | Local | JSON knowledge graph with your schemas | Prompt instructions you write | None described | MIT | ![](https://img.shields.io/github/stars/CheMiguel23/MemoryMesh?style=flat-square&label=) |
@@ -204,11 +204,11 @@ https://api.getzep.com/mcp
 
 ### 5. Hindsight
 
-[![Stars](https://img.shields.io/github/stars/vectorize-io/hindsight?style=flat-square&label=stars)](https://github.com/vectorize-io/hindsight)
+[![Stars](https://img.shields.io/github/stars/hindsightai/hindsight?style=flat-square&label=stars)](https://github.com/hindsightai/hindsight)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
-![Last commit](https://img.shields.io/github/last-commit/vectorize-io/hindsight?style=flat-square)
+![Last commit](https://img.shields.io/github/last-commit/hindsightai/hindsight?style=flat-square)
 
-Recall runs four searches in parallel (semantic, BM25, graph and temporal), fuses them with reciprocal rank fusion and reranks with a cross-encoder ([README](https://github.com/vectorize-io/hindsight)).
+Recall runs four searches in parallel (semantic, BM25, graph and temporal), fuses them with reciprocal rank fusion and reranks with a cross-encoder ([README](https://github.com/hindsightai/hindsight)).
 
 **Key facts:** self-hosted (Docker, pip, Helm, embedded Python) or Hindsight Cloud, usage-based with free credits and no per-seat fee · Postgres + pgvector, or Oracle AI Database 23ai · MCP enabled by default at `/mcp`, one endpoint per memory bank, HTTP · needs an LLM key (25+ providers).
 
@@ -612,11 +612,11 @@ https://api.memorilabs.ai/mcp/
 
 ### 21. Membase
 
-[![Stars](https://img.shields.io/github/stars/unibaseio/membase?style=flat-square&label=stars)](https://github.com/unibaseio/membase)
+[![Stars](https://img.shields.io/github/stars/membaseai/membase?style=flat-square&label=stars)](https://github.com/membaseai/membase)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
-![Last commit](https://img.shields.io/github/last-commit/unibaseio/membase?style=flat-square)
+![Last commit](https://img.shields.io/github/last-commit/membaseai/membase?style=flat-square)
 
-Listed in the official MCP Registry as `ai.membase/membase` (v1.0.1, 2026-10-20) with a remote Streamable HTTP endpoint, and also runs locally from pip ([README](https://github.com/unibaseio/membase)).
+Listed in the official MCP Registry as `ai.membase/membase` (v1.0.1, 2026-10-20) with a remote Streamable HTTP endpoint, and also runs locally from pip ([README](https://github.com/membaseai/membase)).
 
 **Key facts:** hosted with `MEMBASE_API_KEY`, or local with `pip install 'unibaseio-membase[local]'` and an OpenAI key · documented for Claude Code, Cursor, Codex and ChatGPT · sources include a web app, a browser extension, Notion, Telegram and Claude or ChatGPT chat exports · LoCoMo 93.1%, LongMemEval_S 92.6%, DMR 92.2% (self-reported).
 
