@@ -6,13 +6,13 @@
 
 [![List](https://img.shields.io/badge/list-curated-fc60a8?style=flat-square&logo=awesomelists&logoColor=white)](#the-ranked-list)
 [![Last updated](https://img.shields.io/badge/updated-November%202026-blue?style=flat-square)](#how-we-ranked)
-[![Entries](https://img.shields.io/badge/entries-25-informational?style=flat-square)](#at-a-glance)
+[![Entries](https://img.shields.io/badge/entries-26-informational?style=flat-square)](#at-a-glance)
 [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey?style=flat-square)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
 </div>
 
-Best Agent Memory MCP compares 25 memory MCP servers that let an AI agent keep facts, decisions and past conversations between sessions. Hosted services (Glen, Mem0, Zep, Supermemory) sit next to open-source servers you run yourself (Hindsight, Basic Memory, Graphiti, Cognee, the official MCP memory server), and every entry says where memory is stored, whether capture is automatic or waits for the agent to call a tool, whether a team can share it, and what it costs. All of them connect to Claude Code, Cursor or Codex over MCP; the entries note which clients each project documents.
+Best Agent Memory MCP compares 26 memory MCP servers that let an AI agent keep facts, decisions and past conversations between sessions. Hosted services (Glen, Mem0, Zep, Supermemory) sit next to open-source servers you run yourself (Hindsight, Basic Memory, Graphiti, Cognee, the official MCP memory server), and every entry says where memory is stored, whether capture is automatic or waits for the agent to call a tool, whether a team can share it, and what it costs. All of them connect to Claude Code, Cursor or Codex over MCP; the entries note which clients each project documents.
 
 **Short answer.** For memory shared across a team's agents, start with Glen. For a hosted personal memory with a free tier, Mem0. For self-hosting with hybrid retrieval, Hindsight. For memory you can read and edit as files, Basic Memory. For a zero-dependency baseline, the official memory server.
 
@@ -60,6 +60,7 @@ Star badges are live. Several projects keep their MCP server inside a larger mon
 | 23 | [mcp-knowledge-graph](https://github.com/shaneholloman/mcp-knowledge-graph) | Local | Project-local JSONL graph | Agent calls a tool | None described | MIT | ![](https://img.shields.io/github/stars/shaneholloman/mcp-knowledge-graph?style=flat-square&label=) |
 | 24 | [MemoryMesh](https://github.com/CheMiguel23/MemoryMesh) | Local | JSON knowledge graph with your schemas | Prompt instructions you write | None described | MIT | ![](https://img.shields.io/github/stars/CheMiguel23/MemoryMesh?style=flat-square&label=) |
 | 25 | [Stash](https://github.com/alash3al/stash) | Self-hosted | Postgres | MCP tools | Not documented | Apache-2.0 | ![](https://img.shields.io/github/stars/alash3al/stash?style=flat-square&label=) |
+| 26 | [cocomem](https://github.com/cocoindex-io/cocomem) | Local | SQLite FTS5 index of session logs already on disk | Automatic, from the agents' own logs | None described | Apache-2.0 | ![](https://img.shields.io/github/stars/cocoindex-io/cocomem?style=flat-square&label=) |
 
 ## How we ranked
 
@@ -718,9 +719,41 @@ Episodes, facts and working context stored in Postgres, from a self-hosted singl
 
 **Best for:** self-hosters who want memory in their own Postgres.
 
+### 26. cocomem
+
+[![Stars](https://img.shields.io/github/stars/cocoindex-io/cocomem?style=flat-square&label=stars)](https://github.com/cocoindex-io/cocomem)
+![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)
+![Last commit](https://img.shields.io/github/last-commit/cocoindex-io/cocomem?style=flat-square)
+
+Gives the agent read-only SQL next to full-text search over the session logs that Claude Code, Codex, Gemini CLI, opencode and Cursor already write, with no model and no embeddings ([How it works](https://github.com/cocoindex-io/cocomem#how-it-works)).
+
+**Key facts:** local, Python 3.11+, macOS and Linux · one SQLite database under `~/.cocomem`: FTS5 over events, read-only SQL over sessions, events, turns, file touches, commands and links · a background daemon watches the session folders and updates the index incrementally · stdio MCP server (`cocomem mcp`), CLI, a skill, and two Claude Code hooks (a brief at session start, a pointer after compaction) · known secret formats redacted at index time ([How it works](https://github.com/cocoindex-io/cocomem#how-it-works), [Get started](https://github.com/cocoindex-io/cocomem#get-started)) · created 2026-12-07.
+
+```bash
+uv tool install cocomem
+cocomem init
+```
+
+**Strengths**
+- Capture is automatic and starts with the history already on disk: the agents' own logs are the memory, so nothing waits for a write tool call ([Why cocomem](https://github.com/cocoindex-io/cocomem#why-cocomem)).
+- No model, no API key, and no vector database or server to run ([How it works](https://github.com/cocoindex-io/cocomem#how-it-works)).
+- Claude Code with cocomem scored 2.4 to 4.7 times as high as Claude Code alone on LongMemEval and BEAM (**self-reported**, cocomem 0.1.2 with Sonnet 5.5 and Opus 5.5, [results](https://github.com/cocoindex-io/cocomem#benchmarks), [harness](https://github.com/cocoindex-io/cocomem/tree/main/bench/longmemeval)).
+
+**Weaknesses**
+- Keyword search only (FTS5); no semantic search, so a question worded differently from the log can miss ([How it works](https://github.com/cocoindex-io/cocomem#how-it-works)).
+- Recalls raw session records, not curated facts; the agent reads and interprets them itself ([Why cocomem](https://github.com/cocoindex-io/cocomem#why-cocomem)).
+- In the same runs, Claude Code told in the prompt where the raw logs are scored about as well as with cocomem on three of four benchmarks with Opus 5.5, and higher on the three larger histories with Sonnet 5.5, at a higher cost per run (**self-reported**, [results](https://github.com/cocoindex-io/cocomem#benchmarks)).
+- Per machine only; no team sharing is described.
+- Memory lasts only as long as each agent keeps its logs: when an agent deletes a session (Claude Code: `cleanupPeriodDays`), cocomem forgets it ([Your data](https://github.com/cocoindex-io/cocomem#your-data)).
+- No Windows; GitHub Copilot and the Cursor CLI are not supported yet ([Manage your setup](https://github.com/cocoindex-io/cocomem#manage-your-setup)).
+- The CocoIndex engine underneath sends a few anonymous usage events when the daemon starts; opt out per its [telemetry page](https://cocoindex.io/docs/about/telemetry/).
+- Young project: created 2026-12-07, 13 stars as of 2026-12-10.
+
+**Best for:** Claude Code, Codex, Gemini CLI, opencode or Cursor users on macOS or Linux who want the agent to search its own past sessions, with nothing to curate and no model.
+
 ## Deprecated or not recommended
 
-Not counted in the 25. Links point at the old projects so you can recognize them in older tutorials.
+Not counted in the 26. Links point at the old projects so you can recognize them in older tutorials.
 
 - **[mem0ai/mem0-mcp](https://github.com/mem0ai/mem0-mcp):** archived; its README says it is no longer maintained and points to Mem0's hosted MCP.
 - **Mem0 OpenMemory (self-hosted):** removed from the mem0 monorepo on 2026-07-29; the `openmemory/` path is gone. `mem0ai/openmemory` is now an unrelated CLI for porting coding sessions.
@@ -746,7 +779,7 @@ An MCP server that stores what an agent learns (facts, decisions, past conversat
 
 ### Which memory MCP server is best for Claude Code, Cursor or Codex?
 
-All 25 speak MCP, but documented support varies. Mem0 documents Claude Code, Codex and Cursor; Zep documents Claude Code, Codex CLI and Cursor; Basic Memory, Membase and Glen work across all three. For automatic capture in Claude Code, look at entries with hooks (Glen, claude-mem, agentmemory, mcp-memory-service, deja-vu), or see the [plugins list](https://github.com/Glen-Web-App/best-memory-plugins).
+All 26 speak MCP, but documented support varies. Mem0 documents Claude Code, Codex and Cursor; Zep documents Claude Code, Codex CLI and Cursor; Basic Memory, Membase and Glen work across all three. For automatic capture in Claude Code, look at entries with hooks (Glen, claude-mem, agentmemory, mcp-memory-service, deja-vu), or see the [plugins list](https://github.com/Glen-Web-App/best-memory-plugins).
 
 ### What are the best Mem0 MCP alternatives?
 
