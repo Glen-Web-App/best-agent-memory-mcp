@@ -60,7 +60,7 @@ Star badges are live. Several projects keep their MCP server inside a larger mon
 | 23 | [mcp-knowledge-graph](https://github.com/shaneholloman/mcp-knowledge-graph) | Local | Project-local JSONL graph | Agent calls a tool | None described | MIT | ![](https://img.shields.io/github/stars/shaneholloman/mcp-knowledge-graph?style=flat-square&label=) |
 | 24 | [MemoryMesh](https://github.com/CheMiguel23/MemoryMesh) | Local | JSON knowledge graph with your schemas | Prompt instructions you write | None described | MIT | ![](https://img.shields.io/github/stars/CheMiguel23/MemoryMesh?style=flat-square&label=) |
 | 25 | [Stash](https://github.com/alash3al/stash) | Self-hosted | Postgres | MCP tools | Not documented | Apache-2.0 | ![](https://img.shields.io/github/stars/alash3al/stash?style=flat-square&label=) |
-
+| 26 | [EverOS-MCP](https://github.com/EverMind-AI/EverOS-MCP) | Local server; EverOS Cloud or self-hosted EverOS | EverOS Cloud, or self-hosted EverOS (Markdown, SQLite, LanceDB) | Agent calls a tool | Per API key and user id | MIT | ![](https://img.shields.io/github/stars/EverMind-AI/EverOS-MCP?style=flat-square&label=) |
 ## How we ranked
 
 Glen's first place is the maintainer's pick. Entries 2 to 25 are ordered on these criteria, read from each project's README, docs, pricing page and the GitHub API in early November 2026:
